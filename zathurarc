@@ -51,3 +51,6 @@ map [presentation] j navigate next
 map [presentation] l navigate next
 map [presentation] k navigate previous
 map [presentation] h navigate previous
+
+# Copy to clipboard
+set selection-clipboard "clipboard"
