@@ -61,8 +61,13 @@ git_custom_status() {
   [[ -n $(git status --porcelain 2>/dev/null) ]] && dirty="%F{#e06c75}*"
   echo "${dirty}%F{green}[${branch}]%f"
 }
+distrobox_status() {
+  if [[ -n "$CONTAINER_ID" ]]; then
+    echo "%F{#c678dd}[${CONTAINER_ID}]%f"
+  fi
+}
 setopt PROMPT_SUBST
-PROMPT='$(git_custom_status)%F{cyan}[%F{#e5c07b}%m%F{cyan}:%~]%f$ '
+PROMPT='$(git_custom_status)$(distrobox_status)%F{cyan}[%F{#e5c07b}%m%F{cyan}:%~]%f$ '
 
 # Load zsh-autosuggestions
 if [ -f "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
