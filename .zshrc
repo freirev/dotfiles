@@ -81,11 +81,6 @@ fi
 alias ll='ls -alh --color=auto'
 alias la='ls -A --color=auto'
 
-# Use gvim in terminal mode only if installed (falls back to standard vim on SSH)
-if command -v gvim >/dev/null 2>&1; then
-  alias vim='gvim -v'
-fi
-
 # -----------------
 #  Local Overrides
 # -----------------

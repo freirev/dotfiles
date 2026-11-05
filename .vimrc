@@ -10,6 +10,7 @@ set colorcolumn=+1              " Draw vertical guide column at textwidth + 1
 set cursorline                  " Highlight the screen line of the cursor
 set wildmode=longest,full       " Autocomplete only matching regex
 
+
 " Terminal cursor shape sequences (bar in insert, underline in replace)
 let &t_SI = "\e[6 q"            " Insert mode: thin vertical bar
 let &t_SR = "\e[4 q"            " Replace mode: underline
@@ -48,6 +49,14 @@ nnoremap <silent> <C-l> :nohlsearch<CR><C-l>
 nnoremap <leader>y "+y
 vnoremap <leader>y "+y
 nnoremap <leader>p "+p
+if executable('wl-copy')
+  set t_fe= t_fd=
+  let v:clipproviders['wl'] = {
+    \ 'copy': {'+': {r, t, l -> systemlist('wl-copy', l)}},
+    \ 'paste': {'+': {r -> ['V', systemlist('wl-paste -n | tr -d "\r"')]}},
+    \ }
+  set clipmethod=wl
+endif
 
 " Navigate open window splits with Shift + H/J/K/L
 nnoremap H <C-w>h
@@ -86,9 +95,7 @@ let g:lightline = { 'colorscheme': 'onedark' }
 if empty(v:servername) && exists('*remote_startserver')
   call remote_startserver('VIM')
 endif
-let g:vimtex_view_method = 'general'
-let g:vimtex_view_general_viewer = 'zathura'
-let g:vimtex_view_general_options = '--synctex-forward @line:@col:@tex -x "gvim -v --servername ' . v:servername . ' --remote-silent +%{line} ''%{input}''" @pdf'
+let g:vimtex_view_method = 'zathura'
 let g:vimtex_view_automatic = 0 " Don't open pdf viewer on \ll
 let g:vimtex_indent_enabled = 0 " Disable indentation
 
