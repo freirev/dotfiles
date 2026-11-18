@@ -37,8 +37,8 @@ set notification-error-fg "#282c34"
 set notification-warning-bg "#e5c07b" # Yellow
 set notification-warning-fg "#282c34"
 
-# Enable scrollbar by pressing <v>
-map v feedkeys ":set guioptions sv<Return>"
+# Display horizontal and vertical scrollbars to prevent sticking bug
+set guioptions "hv"
 
 # Disable the default 'f' follow-link keybinding
 unmap f
