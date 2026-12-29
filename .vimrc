@@ -36,6 +36,9 @@ augroup DotfilesAutocmds
   autocmd FileType matlab,text setlocal textwidth=0 colorcolumn=79
 augroup END
 
+" Enable visual line wrapping in diff mode (vimdiff / git difftool)
+autocmd VimEnter * if &diff | execute 'windo setlocal wrap linebreak' | endif
+
 " --- Remappings ---
 let mapleader = " "           " Set Spacebar as the custom shortcut prefix
 
@@ -97,7 +100,6 @@ if empty(v:servername) && exists('*remote_startserver')
 endif
 let g:vimtex_view_method = 'zathura'
 let g:vimtex_view_automatic = 0 " Don't open pdf viewer on \ll
-let g:vimtex_indent_enabled = 0 " Disable indentation
 
 "VimCompletesMe + VimTex e.g. \cite{ + Tab
 augroup VimCompletesMeTex
